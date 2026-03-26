@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học tiếng Anh: Customer Service Excellence (Band 650-800)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <style>
+        /* ÉP BUỘC FONT ARIAL VÀ CHỮ THẲNG CHO TOÀN BỘ UI */
+        * {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-style: normal !important;
+        }
+
+        body { 
+            background-color: #fdfaf9; 
+            height: 100vh; 
+            overflow: hidden; 
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .article-content, .article-content p, .article-content span { 
+            font-family: 'Merriweather', serif !important; 
+            line-height: 1.8; 
+            font-size: 1.1rem; 
+        }
+
+        .scroll-container { 
+            height: calc(100vh - 220px); 
+            overflow-y: auto; 
+        }
+        .scroll-container::-webkit-scrollbar { width: 6px; }
+        .scroll-container::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+
+        .correct-bg { background-color: #ecfdf5; border-left: 6px solid #10b981; }
+        .wrong-bg { background-color: #fef2f2; border-left: 6px solid #ef4444; }
+        
+        .translation-prompt-box { 
+            background-color: #fffaf5; 
+            border: 1px solid #fed7aa; 
+            border-radius: 1.5rem; 
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .vi-translation-text { 
+            color: #1e293b; 
+            font-weight: 700; 
+            font-size: 1.4rem; 
+        }
+
+        /* Nút điều hướng - Tím khi active */
+        .nav-pill { 
+            transition: all 0.3s; 
+            cursor: pointer; 
+            white-space: nowrap; 
+            font-weight: 700 !important; 
+            color: #4f46e5;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+        .nav-pill:hover { background-color: #f8fafc; }
+        .nav-pill.active {
+            background-color: #6366f1 !important;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            border-color: #6366f1 !important;
+        }
+
+        .writing-input {
+            width: 100%;
+            padding: 15px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s;
+            font-size: 1.2rem;
+        }
+        .writing-input:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+        
+        .header-title { 
+            font-weight: 700 !important;
+            font-size: 1.7rem;
+        }
+
+        /* Nút nộp bài - Cam đậm */
+        #global-submit-btn {
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            font-size: 1.3rem !important; 
+            height: 60px;
+            background-color: #c2410c;
+            color: white;
+            border-radius: 12px;
+            padding: 0 2.5rem;
+            transition: all 0.2s;
+        }
+        #global-submit-btn:hover { background-color: #9a3412; transform: translateY(-1px); }
+
+        .result-label-header {
+            font-weight: 700 !important;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Vòng tròn số - Tím đậm tròn đầy */
+        .number-circle {
+            width: 48px;
+            height: 48px;
+            background-color: #4338ca;
+            color: white;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            aspect-ratio: 1 / 1;
+        }
+
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex flex-col">
+    <!-- Header - Tông Cam Đậm -->
+    <header class="bg-[#c2410c] text-white p-4 md:px-12 flex flex-col md:flex-row justify-between items-center shrink-0 shadow-md border-b-4 border-orange-800/20">
+        <div class="overflow-hidden w-full md:w-auto text-center md:text-left">
+            <h1 id="main-title" class="header-title uppercase tracking-tight">Advanced TOEIC Training: 650-800</h1>
+            <p id="sub-title" class="text-orange-100 text-xs md:text-sm font-bold opacity-90 uppercase tracking-widest">Customer Service & Corporate Ethics</p>
+        </div>
+        <div class="hidden md:block">
+            <span class="bg-white/20 px-5 py-1.5 rounded-full text-[11px] font-bold tracking-tighter uppercase border border-white/30">Session 9 (Extra practice)</span>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white p-3 border-b border-gray-200 flex justify-center gap-3 md:gap-4 shadow-sm shrink-0 overflow-x-auto no-scrollbar">
+        <button onclick="switchLesson(0)" class="nav-pill px-6 py-2.5 rounded-full text-sm md:text-base shadow-sm" id="btn-0">Bài 1: Relations</button>
+        <button onclick="switchLesson(1)" class="nav-pill px-6 py-2.5 rounded-full text-sm md:text-base shadow-sm" id="btn-1">Bài 2: Complaint</button>
+        <button onclick="switchLesson(2)" class="nav-pill px-6 py-2.5 rounded-full text-sm md:text-base shadow-sm" id="btn-2">Bài 3: Internal</button>
+        <button onclick="switchLesson(3)" class="nav-pill px-6 py-2.5 rounded-full text-sm md:text-base shadow-sm" id="btn-3">Bài 4: Ethics</button>
+        <button onclick="switchLesson(4)" class="nav-pill px-6 py-2.5 rounded-full text-sm md:text-base shadow-sm" id="btn-4">Luyện dịch</button>
+    </nav>
+
+    <!-- Content -->
+    <main class="flex-grow grid grid-cols-1 lg:grid-cols-2 overflow-hidden bg-white">
+        <section class="scroll-container p-6 md:p-10 border-r border-gray-100 bg-white fade-in" id="left-column">
+            <div class="flex items-center gap-2 mb-6 text-orange-600 border-b-2 border-orange-50 pb-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                <h3 id="left-heading" class="font-bold uppercase tracking-widest text-sm text-slate-500">Nội dung bài đọc</h3>
+            </div>
+            <article id="passage-content" class="article-content text-gray-700 space-y-6">
+                <!-- JS Inject -->
+            </article>
+        </section>
+
+        <section class="scroll-container p-6 md:p-10 bg-slate-50/50 fade-in" id="right-column">
+            <div class="flex items-center gap-2 mb-6 text-indigo-600 border-b-2 border-indigo-50 pb-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                <h3 id="right-title" class="font-bold uppercase tracking-widest text-sm text-slate-500">Bài tập thực hành</h3>
+            </div>
+            <div id="content-box" class="space-y-12 pb-10">
+                <!-- JS Inject -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="shrink-0 bg-white border-t p-4 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6 shadow-inner">
+        <div id="input-area" class="flex flex-col md:flex-row items-center gap-6 w-full md:w-auto">
+            <input type="text" id="user-name" class="w-full md:w-[480px] p-4 border-2 border-orange-200 rounded-xl text-center font-bold text-xl outline-none focus:border-orange-500" placeholder="NHẬP HỌ TÊN CỦA BẠN...">
+            <button id="global-submit-btn" onclick="handleGlobalSubmit()" class="w-full md:w-auto px-16 shadow-lg">NỘP BÀI HỌC TẬP</button>
+        </div>
+        <div id="result-status" class="hidden">
+            <div class="flex items-center gap-4 bg-indigo-700 text-white px-8 py-3.5 rounded-xl shadow-lg border-2 border-white/20">
+                <p class="font-bold text-lg tracking-tight uppercase">BÀI LÀM ĐÃ ĐƯỢC CHẤM</p>
+                <div class="w-px h-8 bg-white/30"></div>
+                <p class="text-[10px] font-bold uppercase opacity-80 max-w-[150px]">Vui lòng kiểm tra giải thích tại từng câu hỏi</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        emailjs.init("");
+
+        let isGlobalSubmitted = false;
+        let currentLessonIndex = 0;
+
+        const lessons = [
+            {
+                type: "mcq",
+                title: "THE ART OF CUSTOMER RELATIONS",
+                sub: "Trắc nghiệm khách quan (MCQs)",
+                content: [
+                    "In today's competitive market, providing exceptional customer service is more important than ever. A company's reputation often depends on how it treats its clients during and after a transaction. Therefore, businesses must prioritize clear communication and empathy to ensure customer loyalty.",
+                    "Front-line employees are the face of the organization. They must be trained to handle inquiries professionally and resolve complaints promptly. In particular, active listening is a vital skill that allows staff to understand customer needs deeply. As a result, customers feel valued and respected, leading to positive word-of-mouth reviews.",
+                    "Technology also plays a significant role in modern service. For instance, many companies use CRM (Customer Relationship Management) software to track interactions and personalize the customer experience. Meanwhile, chatbots and AI assistants provide 24/7 support, ensuring that simple questions are answered immediately. However, human interaction remains essential for complex problem-solving.",
+                    "Finally, gathering and analyzing feedback is crucial for continuous improvement. By sending out surveys and reading reviews, a company can identify its weaknesses and make necessary adjustments. Otherwise, it risks falling behind competitors who are more responsive to market demands.",
+                    "In short, a combination of skilled staff, advanced technology, and a commitment to feedback creates a superior customer experience."
+                ],
+                questions: [
+                    { q: "What does a company's reputation often depend on?", options: ["The price of products", "How it treats clients", "The size of the office", "The number of managers"], ans: "B", exp: "Đoạn 1: 'A company's reputation often depends on how it treats its clients...'" },
+                    { q: "What is considered a 'vital skill' for staff?", options: ["Fast typing", "Active listening", "Graphic design", "Public speaking"], ans: "B", exp: "Đoạn 2: 'active listening is a vital skill that allows staff to understand customer needs deeply.'" },
+                    { q: "What is the purpose of CRM software?", options: ["To clean data", "To track interactions", "To design websites", "To hire employees"], ans: "B", exp: "Đoạn 3: 'companies use CRM... software to track interactions and personalize the customer experience.'" },
+                    { q: "Why is human interaction still necessary?", options: ["It is cheaper", "For simple tasks", "For complex problem-solving", "To save electricity"], ans: "C", exp: "Đoạn 3 cuối: 'human interaction remains essential for complex problem-solving.'" },
+                    { q: "What happens if a company ignores feedback?", options: ["It gains more profit", "It risks falling behind", "It becomes famous", "It improves quality"], ans: "B", exp: "Đoạn 4: 'Otherwise, it risks falling behind competitors...'" }
+                ],
+                studentAnswers: new Array(5).fill(null)
+            },
+            {
+                type: "mcq",
+                title: "HANDLING A COMPLAINT",
+                sub: "Advanced Inference",
+                content: [
+                    "Dear Customer Support Team, I am writing to express my dissatisfaction with a recent order I placed on your website (Order #8821). Although the delivery was on time, the item I received was damaged during transit. Furthermore, the color of the product does not match the description on your site.",
+                    "I have tried to call your hotline several times, but I was placed on hold for over twenty minutes. As a result, I decided to send this email to request an immediate replacement or a full refund. I have attached photos of the damaged item for your reference.",
+                    "I have been a loyal customer for three years, and this is the first time I have encountered such an issue. I hope you can resolve this matter quickly. Otherwise, I may have to reconsider purchasing from your store in the future.",
+                    "Thank you for your attention to this matter. Sincerely, David Miller."
+                ],
+                questions: [
+                    { 
+                        q: "What is the primary purpose of this correspondence?", 
+                        options: ["To compliment the shipping speed", "To request compensation", "To inquire about a delay", "To report a website glitch"], 
+                        ans: "B", 
+                        exp: "Đoạn 2: 'request an immediate replacement or a full refund' là các hình thức bồi thường (compensation)." 
+                    },
+                    { 
+                        q: "Which grievance is NOT mentioned?", 
+                        options: ["Damage during transit", "Color mismatch", "Rude staff", "Excessive wait time"], 
+                        ans: "C", 
+                        exp: "Ông Miller chỉ nói phải chờ lâu (wait time), không nói nhân viên thô lỗ (rude)." 
+                    },
+                    { 
+                        q: "What is implied about past experiences?", 
+                        options: ["Often problematic", "Unreliable service", "Generally positive", "Recently started"], 
+                        ans: "C", 
+                        exp: "Đoạn 3: 'this is the first time I have encountered such an issue' sau 3 năm -> những lần trước đều ổn." 
+                    },
+                    { 
+                        q: "Word 'reconsider' means:", 
+                        options: ["Think over again", "Cancel immediately", "Confirm a plan", "Recommend"], 
+                        ans: "A", 
+                        exp: "Reconsider = xem xét lại/nghĩ lại về một quyết định." 
+                    },
+                    { 
+                        q: "What expectation was met?", 
+                        options: ["Product description", "Phone responsiveness", "Delivery timing", "Packaging quality"], 
+                        ans: "C", 
+                        exp: "Đoạn 1: 'the delivery was on time' -> đạt kỳ vọng về thời gian." 
+                    }
+                ],
+                studentAnswers: new Array(5).fill(null)
+            },
+            {
+                type: "mcq",
+                title: "INTERNAL COMMUNICATION STRATEGY",
+                sub: "Critical Reasoning",
+                content: [
+                    "Effective internal communication is the backbone of any successful business. When employees are well-informed, they are more engaged and productive. In particular, managers should ensure that goals are clearly communicated to all departments so that everyone is working toward the same objective.",
+                    "We use several tools for communication, including internal emails, messaging apps, and weekly briefing sessions. For example, the marketing department uses a shared platform to coordinate campaigns. Meanwhile, the HR department regularly updates the employee handbook to reflect new policies. Consequently, confusion is minimized and workflow is improved.",
+                    "However, over-communication can also be a problem. If employees receive too many unnecessary notifications, they may lose focus on their primary tasks. Therefore, it is important to find a balance between keeping people informed and respecting their time.",
+                    "In short, clear and balanced communication leads to a healthier work environment and better overall performance."
+                ],
+                questions: [
+                    { 
+                        q: "Direct result of informative communication?", 
+                        options: ["Higher turnover", "Enhanced worker participation", "Staff reduction", "Frequent meetings"], 
+                        ans: "B", 
+                        exp: "Đoạn 1: 'more engaged and productive' tương ứng với 'enhanced participation'." 
+                    },
+                    { 
+                        q: "HR department action mentioned?", 
+                        options: ["Daily training", "Social media management", "Periodic policy adjustments", "App development"], 
+                        ans: "C", 
+                        exp: "Đoạn 2: 'regularly updates the employee handbook to reflect new policies'." 
+                    },
+                    { 
+                        q: "Reason for mentioning 'over-communication'?", 
+                        options: ["Warn of drawbacks", "Encourage checking emails", "Suggest messaging apps", "Report technical failures"], 
+                        ans: "A", 
+                        exp: "Tác giả nêu ra để cảnh báo việc nhân viên bị mất tập trung (lose focus)." 
+                    },
+                    { 
+                        q: "Word 'Consequently' means:", 
+                        options: ["Surprisingly", "Furthermore", "As a result", "Nevertheless"], 
+                        ans: "C", 
+                        exp: "Consequently = Kết quả là/Hệ quả là." 
+                    },
+                    { 
+                        q: "The 'balance' refers to:", 
+                        options: ["Eliminating tools", "Essential and concise info", "Ignoring emails", "More policies"], 
+                        ans: "B", 
+                        exp: "Balance là vừa đủ thông tin vừa tôn trọng thời gian (respecting time)." 
+                    }
+                ],
+                studentAnswers: new Array(5).fill(null)
+            },
+            {
+                type: "mcq",
+                title: "PROFESSIONAL ETHICS & CONDUCT",
+                sub: "Organizational Behavior",
+                content: [
+                    "Professional ethics refer to the principles that govern the behavior of individuals in a business environment. Honesty, integrity, and accountability are the core values that every employee should uphold. By doing so, they contribute to a culture of trust and transparency.",
+                    "For instance, if an employee makes a mistake, they should take responsibility for it rather than blaming others. Furthermore, protecting confidential information is a legal and ethical requirement. In fact, many companies have strict policies regarding data privacy. Otherwise, the company's reputation could be severely damaged.",
+                    "Moreover, treating colleagues with respect is essential. Harassment or discrimination of any kind is strictly prohibited. As a result, the workplace becomes a safe space where diversity is celebrated and innovation can thrive."
+                ],
+                questions: [
+                    { 
+                        q: "Main theme of the passage?", 
+                        options: ["Legal history", "Foundational workplace values", "Hiring diversity", "Data entry mistakes"], 
+                        ans: "B", 
+                        exp: "Bài viết tập trung vào các giá trị cốt lõi như tính trung thực và trách nhiệm tại công sở." 
+                    },
+                    { 
+                        q: "Reaction to a personal error?", 
+                        options: ["Delegating task", "Identifying others' faults", "Accepting ownership", "Updating policy"], 
+                        ans: "C", 
+                        exp: "Đoạn 2: 'take responsibility' = accepting ownership." 
+                    },
+                    { 
+                        q: "Word 'uphold' means:", 
+                        options: ["Maintain", "Ignore", "Challenge", "Discover"], 
+                        ans: "A", 
+                        exp: "Uphold = Duy trì/Ủng hộ các tiêu chuẩn." 
+                    },
+                    { 
+                        q: "Benefit of a respectful workplace?", 
+                        options: ["Lower expenses", "Higher salaries", "Encouraging new ideas", "Fewer privacy rules"], 
+                        ans: "C", 
+                        exp: "Đoạn 3: 'innovation can thrive' = khuyến khích các ý tưởng mới." 
+                    },
+                    { 
+                        q: "Reason for strict data privacy?", 
+                        options: ["Comply with ethics & protect image", "Prevent minor mistakes", "Discourage talking", "Celebrate IT diversity"], 
+                        ans: "A", 
+                        exp: "Để tránh tổn hại danh tiếng (reputation damaged)." 
+                    }
+                ],
+                studentAnswers: new Array(5).fill(null)
+            },
+            {
+                type: "translation",
+                title: "CUSTOMER SERVICE PHRASES",
+                sub: "LUYỆN DỊCH (VN TO EN)",
+                content: [
+                    "CUSTOMER SERVICE PHRASES",
+                    "Chào mừng bạn đến với bộ phận hỗ trợ khách hàng. Tôi có thể giúp gì cho bạn hôm nay?",
+                    "Tôi xin lỗi vì sự bất tiện này. Chúng tôi sẽ kiểm tra lại đơn hàng của bạn ngay lập tức.",
+                    "Cảm ơn bạn đã phản hồi. Chúng tôi luôn đánh giá cao ý kiến đóng góp của khách hàng để cải thiện dịch vụ.",
+                    "Nếu bạn có bất kỳ câu hỏi nào khác, xin vui lòng liên hệ với chúng tôi bất cứ lúc nào."
+                ],
+                questions: [
+                    { vi: "Chào mừng bạn đến với bộ phận hỗ trợ khách hàng. Tôi có thể giúp gì cho bạn hôm nay?", ans: "Welcome to customer support. How can I help you today?", exp: "Cấu trúc chuẩn ngành dịch vụ." },
+                    { vi: "Tôi xin lỗi vì sự bất tiện này. Chúng tôi sẽ kiểm tra lại đơn hàng của bạn ngay lập tức.", ans: "I apologize for this inconvenience. We will check your order immediately.", exp: "'Apologize' trang trọng hơn 'Sorry'." },
+                    { vi: "Cảm ơn bạn đã phản hồi. Chúng tôi luôn đánh giá cao ý kiến đóng góp của khách hàng để cải thiện dịch vụ.", ans: "Thank you for your feedback. We always appreciate customer comments to improve our service.", exp: "'Appreciate' = đánh giá cao/trân trọng." },
+                    { vi: "Nếu bạn có bất kỳ câu hỏi nào khác, xin vui lòng liên hệ với chúng tôi bất cứ lúc nào.", ans: "If you have any further questions, please feel free to contact us at any time.", exp: "'Further' chỉ những câu hỏi thêm vào sau đó." }
+                ],
+                studentAnswers: new Array(4).fill("")
+            }
+        ];
+
+        function switchLesson(index) {
+            if (!isGlobalSubmitted) {
+                const lesson = lessons[currentLessonIndex];
+                lesson.questions.forEach((q, i) => {
+                    const qType = q.type || lesson.type;
+                    if (qType === "mcq") {
+                        const checked = document.querySelector(`input[name="q${i}"]:checked`);
+                        lesson.studentAnswers[i] = checked ? checked.value : null;
+                    } else {
+                        const el = document.getElementById(`w-input-${i}`);
+                        if(el) lesson.studentAnswers[i] = el.value.trim();
+                    }
+                });
+            }
+            currentLessonIndex = index;
+            renderView();
+        }
+
+        function renderView() {
+            const lesson = lessons[currentLessonIndex];
+            
+            document.querySelectorAll('.nav-pill').forEach((btn, i) => {
+                if(i === currentLessonIndex) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            document.getElementById('main-title').innerText = lesson.title;
+            document.getElementById('sub-title').innerText = lesson.sub;
+
+            const passageBox = document.getElementById('passage-content');
+            if (lesson.type === "translation") {
+                document.getElementById('left-heading').innerText = "HƯỚNG DẪN BÀI DỊCH";
+                passageBox.innerHTML = `
+                    <div class="bg-orange-50 p-10 rounded-[2.5rem] border-2 border-orange-100 shadow-sm">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="px-5 py-2 bg-orange-600 text-white rounded-2xl font-bold text-sm uppercase shadow-md">Topic</div>
+                            <h4 class="text-2xl font-bold text-orange-800 tracking-tight">${lesson.content[0]}</h4>
+                        </div>
+                        <p class="text-slate-700 font-bold text-xl leading-relaxed">Dịch các câu sau sang tiếng Anh. Chú ý sử dụng từ vựng chuyên nghiệp đã học.</p>
+                    </div>
+                `;
+            } else {
+                document.getElementById('left-heading').innerText = "Nội dung học tập";
+                passageBox.innerHTML = lesson.content.map((p, i) => 
+                    `<p><span class="font-bold text-indigo-900 mr-3 border-b-4 border-orange-500 text-xl">${String.fromCharCode(65 + i)}</span> ${p}</p>`
+                ).join('');
+            }
+
+            const contentBox = document.getElementById('content-box');
+            contentBox.innerHTML = '';
+            document.getElementById('right-title').innerText = isGlobalSubmitted ? "KẾT QUẢ ĐÃ NỘP" : "PHẦN LÀM BÀI";
+
+            lesson.questions.forEach((item, i) => {
+                const qType = item.type || lesson.type;
+                const div = document.createElement('div');
+                div.className = "fade-in p-6 md:p-10 rounded-[2.5rem] border shadow-sm bg-white";
+
+                if (!isGlobalSubmitted) {
+                    if (qType === "mcq") {
+                        div.innerHTML = `
+                            <span class="question-text text-xl font-bold text-slate-800">${i + 1}. ${item.q}</span>
+                            <div class="grid grid-cols-1 gap-3 mt-6 ml-2">
+                                ${item.options.map((opt, oi) => `
+                                    <label class="flex items-center gap-4 p-4 border-2 rounded-2xl cursor-pointer hover:bg-orange-50 transition-all">
+                                        <input type="radio" name="q${i}" value="${String.fromCharCode(65 + oi)}" 
+                                            ${lesson.studentAnswers[i] === String.fromCharCode(65 + oi) ? 'checked' : ''} class="w-5 h-5 accent-indigo-600"> 
+                                        <span class="text-gray-800 text-base font-bold">${String.fromCharCode(65 + oi)}. ${opt}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        `;
+                    } else if (qType === "translation") {
+                        div.innerHTML = `
+                            <div class="translation-prompt-box flex items-start gap-5">
+                                <div class="number-circle">${i+1}</div>
+                                <span class="vi-translation-text">${item.vi}</span>
+                            </div>
+                            <textarea id="w-input-${i}" class="writing-input border-orange-100 focus:border-indigo-600" rows="3" placeholder="Nhập bản dịch tiếng Anh...">${lesson.studentAnswers[i] || ""}</textarea>
+                        `;
+                    }
+                } else {
+                    if (qType === "mcq") {
+                        const userSel = lesson.studentAnswers[i];
+                        const isCorrect = userSel === item.ans;
+                        div.classList.add(isCorrect ? 'correct-bg' : 'wrong-bg');
+                        div.innerHTML = `
+                            <div class="flex items-start gap-6">
+                                <div class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-2xl ${isCorrect ? 'bg-green-100 text-green-700 border-green-200' : 'bg-red-100 text-red-700 border-red-200'}">
+                                    ${isCorrect ? '✔' : '✘'}
+                                </div>
+                                <div class="flex-grow">
+                                    <p class="text-xl font-bold text-slate-900 mb-6">${i + 1}. ${item.q}</p>
+                                    <div class="grid grid-cols-1 gap-2 mb-6">
+                                        ${item.options.map((opt, oi) => {
+                                            const char = String.fromCharCode(65 + oi);
+                                            const isUser = userSel === char;
+                                            const isAns = char === item.ans;
+                                            let cls = "bg-white opacity-60 border-slate-100";
+                                            if(isUser) cls = isCorrect ? "border-green-500 bg-green-50 font-bold" : "border-red-500 bg-red-50 font-bold";
+                                            if(!isCorrect && isAns) cls = "border-green-500 bg-green-50 font-bold opacity-100";
+                                            return `<div class="p-3 px-5 border rounded-2xl ${cls}">${char}. ${opt}</div>`;
+                                        }).join('')}
+                                    </div>
+                                    <div class="p-5 bg-indigo-50 rounded-2xl border border-dashed border-indigo-200 shadow-inner">
+                                        <span class="result-label-header text-indigo-700 uppercase">Giải thích chi tiết:</span>
+                                        <div class="text-slate-800 font-bold italic text-base leading-relaxed">${item.exp}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        div.classList.add('border-orange-100', 'shadow-lg');
+                        div.innerHTML = `
+                            <div class="flex items-start gap-6">
+                                <div class="number-circle">${i+1}</div>
+                                <div class="flex-grow">
+                                    <p class="font-bold text-slate-900 mb-8 border-b pb-4 text-xl uppercase leading-relaxed">${item.vi}</p>
+                                    <div class="grid grid-cols-1 gap-6">
+                                        <div class="p-5 bg-slate-50 border rounded-2xl">
+                                            <p class="result-label-header text-slate-500">BÀI LÀM CỦA BẠN:</p>
+                                            <p class="text-slate-900 font-bold text-lg underline underline-offset-8 decoration-orange-300 decoration-2">${lesson.studentAnswers[i] || "(Trống)"}</p>
+                                        </div>
+                                        <div class="p-5 bg-emerald-50 border-emerald-200 border rounded-2xl">
+                                            <p class="result-label-header text-emerald-600">ĐÁP ÁN GỢI Ý:</p>
+                                            <p class="text-emerald-950 font-bold text-lg">${item.ans}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                contentBox.appendChild(div);
+            });
+
+            const inputArea = document.getElementById('input-area');
+            const resultStatus = document.getElementById('result-status');
+            if (isGlobalSubmitted) {
+                inputArea.classList.add('hidden');
+                resultStatus.classList.remove('hidden');
+            } else {
+                inputArea.classList.remove('hidden');
+                resultStatus.classList.add('hidden');
+            }
+        }
+
+        function handleGlobalSubmit() {
+            const name = document.getElementById('user-name').value.trim();
+            if(!name) { alert("VUI LÒNG NHẬP HỌ TÊN!"); return; }
+
+            const activeLesson = lessons[currentLessonIndex];
+            activeLesson.questions.forEach((q, i) => {
+                const qType = q.type || activeLesson.type;
+                if (qType === "mcq") {
+                    const checked = document.querySelector(`input[name="q${i}"]:checked`);
+                    activeLesson.studentAnswers[i] = checked ? checked.value : null;
+                } else {
+                    const el = document.getElementById(`w-input-${i}`);
+                    if(el) activeLesson.studentAnswers[i] = el.value.trim();
+                }
+            });
+
+            isGlobalSubmitted = true;
+            renderView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = () => renderView();
+    </script>
+</body>
+</html>
